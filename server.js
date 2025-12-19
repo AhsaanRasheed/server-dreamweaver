@@ -32,7 +32,8 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3001',
+  origin: 'https://loomaspark.com' || 'http://localhost:3001',
+  methods: ['GET','POST','PUT','DELETE'],
   credentials: true,
 }));
 app.use(express.json({ limit: '50mb' })); // Large limit for image uploads
