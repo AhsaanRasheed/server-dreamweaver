@@ -232,7 +232,7 @@ router.post('/upload', upload.single('file'), async (req, res) => {
     }
 
     // 🔐 Get signed URL (recommended)
-    const { data: signed } = await supabase.storage
+    const { data} = await supabase.storage
       .from('user-photos')
       .getPublicUrl(fileName);
       // .createSignedUrl(fileName, 60 * 60);
