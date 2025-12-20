@@ -234,7 +234,8 @@ router.post('/upload', upload.single('file'), async (req, res) => {
     // 🔐 Get signed URL (recommended)
     const { data: signed } = await supabase.storage
       .from('user-photos')
-      .createSignedUrl(fileName, 60 * 60);
+      .getPublicUrl(fileName);
+      // .createSignedUrl(fileName, 60 * 60);
 
     // Save metadata (non-critical)
     await supabase.from('user_photos').insert({
@@ -245,9 +246,11 @@ router.post('/upload', upload.single('file'), async (req, res) => {
       file_size: normalized.size,
       child_id: childId || null,
     });
-
+    console.log(data.publicUrl);
+    
     return res.json({
-      image_url: signed.signedUrl,
+      image_url: data.publicUrl,
+      // image_url: signed.signedUrl,
       storage_path: fileName,
     });
   } catch (error) {
